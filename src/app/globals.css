@@ -1,0 +1,133 @@
+:root {
+  --background: #0f1115;
+  --foreground: #e3e3e3;
+  --sidebar-bg: #1a1d23;
+  --panel-bg: #161920;
+  --card-bg: #22262e;
+  --card-border: #2d323c;
+  --accent: #5e6ad2;
+  --text-secondary: #94a3b8;
+  --font-base: 16px; /* 12pt is approximately 16px */
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-base);
+  line-height: 1.5;
+  overflow: hidden; /* Main window shouldn't scroll, panels should */
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar - Fixed Width */
+.sidebar {
+  width: 260px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* Main Content - Flexible */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background: var(--background);
+}
+
+/* Right Panel - Fixed Width */
+.right-panel {
+  width: 320px;
+  background: var(--panel-bg);
+  border-left: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* Simple Card */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Input Area */
+textarea {
+  width: 100%;
+  background: #1a1d23;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: #fff;
+  padding: 1rem;
+  font-size: var(--font-base);
+  resize: none;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.sidebar-item {
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-radius: 4px;
+}
+
+.sidebar-item:hover { background: rgba(255,255,255,0.05); }
+.sidebar-item.active { color: var(--accent); font-weight: 600; background: rgba(94, 106, 210, 0.1); }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 2rem;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+}
